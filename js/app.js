@@ -1056,12 +1056,14 @@ async function vDashboard() {
       <button class="btn" type="submit">등록</button></form>` : ""}
   </div>
 
+  <!-- [2026-09-10] WBS 진행 현황 폐쇄에 따라 대시보드 상단 집계 카드 임시 숨김 (요청자 지시) — 재오픈 시 주석 해제
   <div class="cards">
     <div class="card"><div class="num" style="color:var(--warn)">${openIssues.length}</div><div class="lbl">미해결 이슈</div></div>
     <div class="card"><div class="num">${openTasks.length}</div><div class="lbl">진행 중 과업</div></div>
     <div class="card"><div class="num" style="color:var(--danger)">${late.length}</div><div class="lbl">기한 경과 과업</div></div>
     <div class="card"><div class="num">${pct(avg)}</div><div class="lbl">전체 평균 진행률</div></div>
   </div>
+  -->
 
   <div class="panel"><h2>미해결 이슈 (${openIssues.length})</h2>${openIssues.length ? `
     <div class="tbl-wrap" style="max-height:none"><table><thead><tr><th>일자</th><th>담당</th><th>안건</th><th>요청</th><th>상태</th></tr></thead><tbody>
@@ -1078,6 +1080,7 @@ async function vDashboard() {
     </tbody></table>` : '<p class="muted">예정 없음</p>'}
   </div>
 
+  <!-- [2026-09-10] WBS 진행 현황 폐쇄에 따라 대시보드 진행 중 과업 패널 임시 숨김 (요청자 지시) — 재오픈 시 주석 해제
   <details class="panel dash-tasks"><summary>진행 중 과업 (${openTasks.length}) <small class="muted">— 기한 경과 ${late.length}건 · 클릭하여 펼치기</small></summary>
     <div class="tbl-wrap" style="max-height:none;margin-top:10px"><table><thead><tr><th>업무</th><th>담당</th><th>Start</th><th>End(plan)</th><th>진행률</th></tr></thead><tbody>
     ${openTasks.map(x => `<tr ${x.end_plan && x.end_plan < t ? 'class="row-late"' : ""}>
@@ -1086,7 +1089,8 @@ async function vDashboard() {
       <td>${x.end_plan && x.end_plan < t ? `<span class="badge b-late">${fmtD(x.end_plan)}</span>` : fmtD(x.end_plan)}</td>
       <td>${progBar(x.progress)}</td></tr>`).join("")}
     </tbody></table></div>
-  </details>`;
+  </details>
+  -->`;
 
   const nf = $("#notice-form");
   if (nf) nf.addEventListener("submit", async (e) => {
