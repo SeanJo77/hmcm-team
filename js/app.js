@@ -42,7 +42,7 @@ window.changePw = function () {
   }, "변경");
 };
 const isMaster = () => me()?.role === "master";
-/* 주간 업무 요약 대상: 팀장(master) 제외한 팀원 (강지영~이민지 5명) */
+/* 주간 업무 요약 대상: 팀장(master) 제외한 팀원 (강지영~이동호 6명, 팀원 추가 시 CONFIG.TEAM 순서대로 자동 반영) */
 const WEEKLY_MEMBERS = CONFIG.TEAM.filter(m => !Object.values(CONFIG.USERS).some(u => u.name === m && u.role === "master"));
 /* 퇴사자 등 UI 미표기 대상. DB는 유지, 화면 목록/집계에서만 제외 */
 const isHidden = (name) => (CONFIG.HIDDEN || []).includes(name);
@@ -830,7 +830,7 @@ const HELP = {
 <div class="help-lead">한 주 단위로 <b>팀원별 업무 요약</b>을 한 표에 모아 봅니다.</div>
 <h4>표 보는 법</h4>
 <ul>
-<li>행 = <b>주차</b>, 열 = <b>팀원</b>. <span class="help-tip">팀장은 작성 대상이 아니므로 강지영~이민지 5명의 컬럼만 생성됩니다.</span></li>
+<li>행 = <b>주차</b>, 열 = <b>팀원</b>. <span class="help-tip">팀장은 작성 대상이 아니므로 CONFIG.TEAM의 팀원(강지영·강상구·박상원·이민지·유효식·이동호 6명)의 컬럼만 생성됩니다.</span></li>
 </ul>
 <h4>+ 주차 추가</h4>
 <ul><li>클릭하면 <b>오늘(한국 시각) 기준 해당 주의 월~금</b> 라벨로 새 주차 행이 만들어지고, 팀원 5명의 빈 칸이 함께 생성됩니다.</li></ul>
@@ -1740,7 +1740,8 @@ async function vWeekly() {
     weekMap[r.week_label].cells[r.member + "|" + r.category] = r;
   }
   _weeklyWeeks = weekMap;
-  const members = WEEKLY_MEMBERS.filter(m => rows.some(r => r.member === m));
+  /* 신규 팀원은 기존 주차에 행이 없으므로, 데이터 유무와 무관하게 전 팀원 컬럼 표시(셀 클릭 시 insert로 생성) */
+  const members = WEEKLY_MEMBERS.slice();
   const CATS = ["DONE", "ISSUE", "PLAN"];
   const catColor = { DONE: "b-done", ISSUE: "b-warn", PLAN: "b-prog" };
   const months = [];
